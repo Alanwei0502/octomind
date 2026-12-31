@@ -4,7 +4,7 @@
 
 ## 目標
 
-讓潛在客戶看懂 Octomind 做什麼，並留下聯絡資料。主力是數位行銷與廣告投放，網站製作與 Point Pro 是次要服務。
+讓潛在客戶看懂 Octomind 做什麼，並留下聯絡資料。主力是數位行銷與廣告投放，網站製作與章魚小二是次要服務。
 
 ## 網站範圍
 
@@ -16,7 +16,7 @@
 | `/contact` 聯絡 | 表單、信箱、電話、地址 |
 | `/privacy` 隱私權政策 | 表單會收集個資，上線前必須有 |
 
-- Point Pro 不做產品頁，直接連到 https://alanwei0502.github.io/Point-Pro/ 。網址只寫在一個設定檔，改名或換正式網址時改一處。
+- 章魚小二（原名 Point Pro，英文名 Takotable）不做產品頁，直接連到 https://alanwei0502.github.io/Point-Pro/ 。網址只寫在一個設定檔，改名或換正式網址時改一處。
 - 第一版只做繁體中文，不做會員、後台與部落格。
 - 案例頁等有可以公開的真實案例再加。
 
@@ -24,14 +24,14 @@
 
 | 項目 | 建議 | 理由 |
 |---|---|---|
-| 框架 | Next.js 16（App Router）+ TypeScript | Alan 選定。和 Point Pro 相同，學習集中在一套工具 |
+| 框架 | Next.js 16（App Router）+ TypeScript | Alan 選定。和章魚小二相同，學習集中在一套工具 |
 | 元件 | 預設 Server Component，需要互動的區塊才用 Client Component | 官網多半是不變的內容，減少送到瀏覽器的 JavaScript |
 | 樣式 | 一般 CSS（`src/app/globals.css`） | 直接沿用設計稿的樣式；目前只有一頁，之後頁面變多再評估 Tailwind CSS 4 |
 | 部署 | Cloudflare Workers，用 OpenNext 轉接 | 可以商用，前後端放在同一個專案，見下方說明 |
 | 表單資料 | Cloudflare D1（SQLite） | 寄信失敗時，客戶留的資料還在 |
 | 寄信通知 | Resend | 免費方案每月 3,000 封、每日 100 封，夠官網使用 |
 | 防機器人 | Cloudflare Turnstile | 避免表單被灌垃圾訊息 |
-| 測試 | Vitest、Playwright | 和 Point Pro 相同 |
+| 測試 | Vitest、Playwright | 和章魚小二相同 |
 
 ### Next.js 怎麼部署到 Cloudflare
 
@@ -39,7 +39,7 @@ Next.js 建置出來的伺服器程式是給 Node.js 執行的，Cloudflare Work
 
 | 做法 | 優點 | 代價 |
 |---|---|---|
-| **OpenNext（建議）** | 用原本的 `next build`，行為和 Point Pro 最接近；支援 Next.js 16 與 Route Handler | 頁面請求會經過 Worker，計入用量 |
+| **OpenNext（建議）** | 用原本的 `next build`，行為和章魚小二最接近；支援 Next.js 16 與 Route Handler | 頁面請求會經過 Worker，計入用量 |
 | vinext | Cloudflare 文件目前預設推薦 | 文件標示為 beta，用 Vite 重新實作 Next.js，部分功能只有部分支援 |
 | 靜態輸出（`output: "export"`） | 頁面都是靜態檔，請求免費且不限量 | 不支援 POST 的 Route Handler，表單後端要另外寫一個 Worker |
 
@@ -52,7 +52,7 @@ Next.js 建置出來的伺服器程式是給 Node.js 執行的，Cloudflare Work
 
 ## 資料夾結構
 
-repo 是給公司使用，所以官網放在 `apps/website`，之後有其他專案可以並列，配置方式也和 Point Pro 一致。
+repo 是給公司使用，所以官網放在 `apps/website`，之後有其他專案可以並列，配置方式也和章魚小二一致。
 
 ```
 octomind/

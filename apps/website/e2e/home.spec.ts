@@ -12,7 +12,7 @@ test('shows every section without errors or sideways scrolling', async ({ page }
     '把生意蓋起來',
     '八隻手，各顧一件事',
     '網站也是這樣蓋的',
-    '店裡用的 Point Pro',
+    '店裡的幫手，章魚小二',
     '天黑了，燈還亮著',
   ])
     await expect(page.getByRole('heading', { name: heading })).toBeAttached()
@@ -59,6 +59,13 @@ test('keeps still for visitors who prefer reduced motion', async ({ page }) => {
 test('shows the company tax ID in the footer', async ({ page }) => {
   await page.goto('')
   await expect(page.getByRole('contentinfo')).toContainText('62257899')
+})
+
+test('links to the restaurant system by its current name', async ({ page }) => {
+  await page.goto('#pos')
+  const link = page.getByRole('link', { name: '認識章魚小二' })
+  await expect(link).toHaveAttribute('href', 'https://alanwei0502.github.io/Point-Pro/')
+  await expect(page.locator('body')).not.toContainText('Point Pro')
 })
 
 test('serves the browser tab and home screen icons', async ({ page, request }) => {

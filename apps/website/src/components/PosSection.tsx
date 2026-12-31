@@ -4,11 +4,11 @@ export function PosSection() {
   return (
     <section id="pos">
       <div className="stage">
-        <article className="plate panel panel-small" data-panel>
-          <h2>店裡用的 Point Pro</h2>
-          <p>除了把客人帶進門，我們也開發自己的 POS 系統，給店家在現場使用。</p>
-          <a className="plate button button-dark" href={site.pointProUrl} target="_blank" rel="noopener">
-            前往 Point Pro
+        <article className="plate panel" data-panel>
+          <h2>店裡的幫手，{site.restaurantSystem.name}</h2>
+          <p>我們自己開發的餐飲訂位與點餐系統。客人線上訂位、入座後掃碼點餐、用手機付款，門市的畫面同步更新。</p>
+          <a className="plate button button-dark" href={site.restaurantSystem.url} target="_blank" rel="noopener">
+            認識{site.restaurantSystem.name}
           </a>
         </article>
       </div>
