@@ -1,6 +1,6 @@
 # Octomind 官網開發規劃
 
-狀態：2026-12-31。框架是 Next.js，視覺是方塊風格的 3D 海島世界（見 [ADR 0001](adr/0001-voxel-world.md)），兩者都由 Alan 選定，首頁已在 `apps/website`。部署、資料庫與寄信仍是建議，還沒實作。
+狀態：2026-12-31。框架是 Next.js，視覺是方塊風格的 3D 海島世界（見 [ADR 0001](adr/0001-voxel-world.md)），兩者都由 Alan 選定，首頁已在 `apps/website`。目前部署到 GitHub Pages（見 [ADR 0002](adr/0002-github-pages.md)），取代下面的 Cloudflare 建議；資料庫與寄信還沒實作。
 
 ## 目標
 

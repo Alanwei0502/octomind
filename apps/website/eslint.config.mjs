@@ -5,5 +5,5 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 export default defineConfig([
   ...nextVitals,
   ...nextTypescript,
-  globalIgnores(['.next/**', 'next-env.d.ts', 'src/generated/**', 'playwright-report/**', 'test-results/**']),
+  globalIgnores(['.next/**', 'out/**', 'next-env.d.ts', 'src/generated/**', 'playwright-report/**', 'test-results/**']),
 ])

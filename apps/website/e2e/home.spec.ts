@@ -7,7 +7,7 @@ test('shows every section without errors or sideways scrolling', async ({ page }
     const isDriverNotice = message.text().includes('GL Driver Message')
     if (['error', 'warning'].includes(message.type()) && !isDriverNotice) problems.push(message.text())
   })
-  await page.goto('/')
+  await page.goto('')
   for (const heading of [
     '把生意蓋起來',
     '八隻手，各顧一件事',
@@ -23,14 +23,14 @@ test('shows every section without errors or sideways scrolling', async ({ page }
 })
 
 test('explains the service the visitor picks', async ({ page }) => {
-  await page.goto('/#ads')
+  await page.goto('#ads')
   await page.getByRole('button', { name: 'YouTube' }).click()
   await expect(page.getByRole('button', { name: 'YouTube' })).toHaveAttribute('aria-pressed', 'true')
   await expect(page.getByRole('heading', { name: 'YouTube' })).toBeVisible()
 })
 
 test('follows the visitor through the navigation', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('')
   const link = page.getByRole('navigation').getByRole('link', { name: 'POS' })
   await link.click()
   await expect(link).toHaveAttribute('aria-current', 'location')
@@ -39,7 +39,7 @@ test('follows the visitor through the navigation', async ({ page }) => {
 test('places a block on the island and takes it back', async ({ page, isMobile }) => {
   test.skip(isMobile, 'uses a fixed desktop viewport to aim at the ground')
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
+  await page.goto('')
   const ground = { x: 900, y: 330 }
   await expect(async () => {
     await page.mouse.click(ground.x, ground.y)
@@ -52,17 +52,17 @@ test('places a block on the island and takes it back', async ({ page, isMobile }
 
 test('keeps still for visitors who prefer reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
+  await page.goto('')
   await expect(page.getByRole('button', { name: '播放動畫' })).toBeVisible()
 })
 
 test('shows the company tax ID in the footer', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('')
   await expect(page.getByRole('contentinfo')).toContainText('62257899')
 })
 
 test('admits that the form is not connected yet', async ({ page }) => {
-  await page.goto('/#contact')
+  await page.goto('#contact')
   await page.getByLabel('怎麼稱呼').fill('測試')
   await page.getByLabel('電話或信箱').fill('test@example.com')
   await page.getByRole('button', { name: '送出' }).click()

@@ -15,6 +15,7 @@ npm run dev
 | `npm run typecheck` | 檢查型別 |
 | `npm test` | 單元測試 |
 | `npm run build` | 產生正式版 |
+| `npm start` | 在本機開啟 build 出來的正式版 |
 | `npm run e2e` | 用瀏覽器測試正式版，要先 build；第一次要先執行 `npx playwright install chromium` |
 
 ## 要改東西，去哪裡找
@@ -36,6 +37,19 @@ npm run dev
 
 字型是 [Cubic 11](https://github.com/ACh-K/Cubic-11)，授權見 `assets/fonts/OFL.txt`。
 
+## 部署
+
+網站是純靜態檔，放在 GitHub Pages：https://alanwei0502.github.io/octomind/ 。合併到 `main` 後，`.github/workflows/website.yml` 會先跑完所有檢查，通過才部署。
+
+GitHub Pages 把網站放在 `/octomind` 這層路徑下，所以 build 時用環境變數 `BASE_PATH` 告訴 Next.js。要在本機重現：
+
+```bash
+BASE_PATH=/octomind npm run build
+BASE_PATH=/octomind npm start
+```
+
+圖片請放在 `src/assets` 並用 `import` 引入，Next.js 才會自動補上這層路徑。換成自己的網域後，路徑會自動變回根目錄，不用改程式。
+
 ## 還沒做
 
-聯絡表單沒有接後端，按送出不會傳出資料。部署、資料庫與寄信見 [開發規劃](../../docs/plan.md)。
+聯絡表單沒有接後端，按送出不會傳出資料。GitHub Pages 只能放靜態檔，要收表單得另外準備後端，見 [開發規劃](../../docs/plan.md)。

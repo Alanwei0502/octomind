@@ -11,7 +11,7 @@
     "dev": "next dev",
     "prebuild": "npm run fonts",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/serve-static.mjs",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
