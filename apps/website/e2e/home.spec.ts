@@ -61,6 +61,15 @@ test('shows the company tax ID in the footer', async ({ page }) => {
   await expect(page.getByRole('contentinfo')).toContainText('62257899')
 })
 
+test('serves the browser tab and home screen icons', async ({ page, request }) => {
+  await page.goto('')
+  for (const rel of ['icon', 'apple-touch-icon']) {
+    const href = await page.locator(`link[rel="${rel}"]`).getAttribute('href')
+    const response = await request.get(new URL(href!, page.url()).href)
+    expect(response.ok(), rel).toBe(true)
+  }
+})
+
 test('admits that the form is not connected yet', async ({ page }) => {
   await page.goto('#contact')
   await page.getByLabel('怎麼稱呼').fill('測試')
