@@ -25,6 +25,7 @@ npm run dev
 | 公司名稱、統編、外部連結 | `src/config/site.ts` |
 | 服務、網站步驟、選單文字 | `src/content/` |
 | 各區塊的標題與版面 | `src/components/*Section.tsx` |
+| 分頁圖示、手機主畫面圖示 | `src/app/favicon.ico`、`src/app/apple-icon.png` |
 | 顏色與排版 | `src/app/globals.css` |
 | 鏡頭位置、每個場景的天色 | `src/features/world/scenes.ts` |
 | 島嶼地形 | `src/features/world/terrain.ts` |
