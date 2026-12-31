@@ -2,7 +2,6 @@ name: website
 
 on:
   pull_request:
-    paths: ['apps/website/**', '.github/workflows/website.yml']
   push:
     branches: [main]
     paths: ['apps/website/**', '.github/workflows/website.yml']
