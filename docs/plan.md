@@ -1,6 +1,6 @@
 # Octomind 官網開發規劃
 
-狀態：草稿，2026-12-31。框架已由 Alan 選定為 Next.js，其他選型是建議，Alan 確認後才開始寫程式。視覺設計暫停中，等 Alan 提供網站範本；這份規劃不包含版面。
+狀態：2026-12-31。框架是 Next.js，視覺是方塊風格的 3D 海島世界（見 [ADR 0001](adr/0001-voxel-world.md)），兩者都由 Alan 選定，首頁已在 `apps/website`。部署、資料庫與寄信仍是建議，還沒實作。
 
 ## 目標
 
@@ -26,7 +26,7 @@
 |---|---|---|
 | 框架 | Next.js 16（App Router）+ TypeScript | Alan 選定。和 Point Pro 相同，學習集中在一套工具 |
 | 元件 | 預設 Server Component，需要互動的區塊才用 Client Component | 官網多半是不變的內容，減少送到瀏覽器的 JavaScript |
-| 樣式 | Tailwind CSS 4 | 和 Point Pro 相同；品牌色與字級集中成 token，範本來了只改一處 |
+| 樣式 | 一般 CSS（`src/app/globals.css`） | 直接沿用設計稿的樣式；目前只有一頁，之後頁面變多再評估 Tailwind CSS 4 |
 | 部署 | Cloudflare Workers，用 OpenNext 轉接 | 可以商用，前後端放在同一個專案，見下方說明 |
 | 表單資料 | Cloudflare D1（SQLite） | 寄信失敗時，客戶留的資料還在 |
 | 寄信通知 | Resend | 免費方案每月 3,000 封、每日 100 封，夠官網使用 |
@@ -110,7 +110,7 @@ octomind/
 | 同意開始寫程式 | 階段 1 開始前 |
 | Cloudflare 帳號 | 階段 1 部署時 |
 | 確認服務細項，目前的細項是 Claude 草擬 | 階段 2 |
-| 公司信箱、電話、地址、統編 | 階段 2 |
+| 公司信箱、電話、地址 | 階段 2 |
 | 收詢問通知的信箱、Resend 帳號 | 階段 3 |
 | 網站範本 | 階段 4 |
 | logo 向量檔與深色底用的反白版 | 階段 4 |
