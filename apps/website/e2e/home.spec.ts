@@ -64,7 +64,7 @@ test('shows the company tax ID in the footer', async ({ page }) => {
 test('links to the restaurant system by its current name', async ({ page }) => {
   await page.goto('#pos')
   const link = page.getByRole('link', { name: '認識章魚小二' })
-  await expect(link).toHaveAttribute('href', 'https://alanwei0502.github.io/Point-Pro/')
+  await expect(link).toHaveAttribute('href', 'https://alanwei0502.github.io/takotable/')
   await expect(page.locator('body')).not.toContainText('Point Pro')
 })
 

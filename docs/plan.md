@@ -16,7 +16,7 @@
 | `/contact` 聯絡 | 表單、信箱、電話、地址 |
 | `/privacy` 隱私權政策 | 表單會收集個資，上線前必須有 |
 
-- 章魚小二（原名 Point Pro，英文名 Takotable）不做產品頁，直接連到 https://alanwei0502.github.io/Point-Pro/ 。網址只寫在一個設定檔，改名或換正式網址時改一處。
+- 章魚小二（原名 Point Pro，英文名 Takotable）不做產品頁，直接連到 https://alanwei0502.github.io/takotable/ 。網址只寫在一個設定檔，改名或換正式網址時改一處。
 - 第一版只做繁體中文，不做會員、後台與部落格。
 - 案例頁等有可以公開的真實案例再加。
 
