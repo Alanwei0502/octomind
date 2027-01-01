@@ -6,7 +6,7 @@ import { useWorld } from './WorldProvider'
 
 export function ServicePicker() {
   const { selectedService, pickService } = useWorld()
-  const { name, description } = SERVICES[selectedService]
+  const { name, description, suitedFor } = SERVICES[selectedService]
   return (
     <>
       <div className="service-slots" role="group" aria-label="服務項目">
@@ -25,6 +25,10 @@ export function ServicePicker() {
       <div className="service-detail">
         <h3>{name}</h3>
         <p>{description}</p>
+        <p className="suited-for">
+          <strong>適合</strong>
+          {suitedFor}
+        </p>
       </div>
     </>
   )

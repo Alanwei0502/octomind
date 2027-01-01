@@ -8,11 +8,12 @@ export function ContactForm() {
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
-    setMessage('表單還沒接上後端，這次的資料沒有送出。')
+    setMessage('表單還在準備中，這次的資料沒有送出。')
   }
 
   return (
     <form className="contact-form" onSubmit={handleSubmit}>
+      <p className="form-notice">線上表單準備中，目前還不能送出資料。</p>
       <div className="field-row">
         <label>
           怎麼稱呼
@@ -24,7 +25,7 @@ export function ContactForm() {
         </label>
       </div>
       <fieldset>
-        <legend>想聊的項目</legend>
+        <legend>想了解的服務</legend>
         <div className="topics">
           {CONTACT_TOPICS.map((topic) => (
             <label key={topic}>
@@ -35,7 +36,7 @@ export function ContactForm() {
         </div>
       </fieldset>
       <label>
-        想說的話
+        目前的狀況與需求
         <textarea name="message" rows={3} />
       </label>
       <button className="plate button button-red" type="submit">
