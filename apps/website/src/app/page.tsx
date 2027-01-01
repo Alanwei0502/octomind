@@ -1,8 +1,10 @@
 import { AdsSection } from '@/components/AdsSection'
-import { BlockNav } from '@/components/BlockNav'
 import { ContactSection } from '@/components/ContactSection'
+import { FaqSection } from '@/components/FaqSection'
 import { HeroSection } from '@/components/HeroSection'
 import { PosSection } from '@/components/PosSection'
+import { ProcessSection } from '@/components/ProcessSection'
+import { ServicesSection } from '@/components/ServicesSection'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import { WebsiteSection } from '@/components/WebsiteSection'
@@ -14,13 +16,15 @@ export default function HomePage() {
       <SiteHeader />
       <main>
         <HeroSection />
+        <ServicesSection />
         <AdsSection />
+        <ProcessSection />
         <WebsiteSection />
         <PosSection />
+        <FaqSection />
         <ContactSection />
       </main>
       <SiteFooter />
-      <BlockNav />
     </WorldProvider>
   )
 }

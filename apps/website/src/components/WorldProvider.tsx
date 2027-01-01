@@ -25,7 +25,7 @@ const SERVICE_ROTATION_MS = 3600
 interface WorldState {
   isMoving: boolean
   toggleMotion: () => void
-  activeSection: number
+  currentId: string
   finishedSteps: number
   selectedService: number
   pickService: (index: number) => void
@@ -53,11 +53,17 @@ function readScroll() {
   return measureScroll(bounds, sectionIndex('web'), innerHeight)
 }
 
+function readCurrentId() {
+  const sections = [...document.querySelectorAll('main > section')]
+  const reached = sections.filter((section) => section.getBoundingClientRect().top <= innerHeight / 2)
+  return reached.at(-1)?.id ?? SECTIONS[0].id
+}
+
 export function WorldProvider({ children }: { children: ReactNode }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [world, setWorld] = useState<World | null>(null)
   const [motionChoice, setMotionChoice] = useState<boolean | null>(null)
-  const [activeSection, setActiveSection] = useState(0)
+  const [currentId, setCurrentId] = useState<string>(SECTIONS[0].id)
   const [finishedSteps, setFinishedSteps] = useState(0)
   const [selectedService, setSelectedService] = useState(0)
   const [hasPickedService, setHasPickedService] = useState(false)
@@ -96,7 +102,7 @@ export function WorldProvider({ children }: { children: ReactNode }) {
     const update = () => {
       const { view, website } = readScroll()
       world?.setScroll(view, website)
-      setActiveSection(Math.round(view))
+      setCurrentId(readCurrentId())
       setFinishedSteps(WEBSITE_STEPS.filter(({ startsAt }) => website > startsAt).length)
     }
     update()
@@ -111,7 +117,7 @@ export function WorldProvider({ children }: { children: ReactNode }) {
   useEffect(() => world?.setMoving(isMoving), [world, isMoving])
   useEffect(() => world?.setSelectedService(selectedService), [world, selectedService])
 
-  const isRotatingServices = isMoving && !hasPickedService && activeSection === sectionIndex('ads')
+  const isRotatingServices = isMoving && !hasPickedService && currentId === 'ads'
   useEffect(() => {
     if (!isRotatingServices) return
     const showNext = () => setSelectedService((index) => (index + 1) % SERVICES.length)
@@ -123,13 +129,13 @@ export function WorldProvider({ children }: { children: ReactNode }) {
     () => ({
       isMoving,
       toggleMotion: () => setMotionChoice(!isMoving),
-      activeSection,
+      currentId,
       finishedSteps,
       selectedService,
       pickService,
       placedBlocks,
     }),
-    [isMoving, activeSection, finishedSteps, selectedService, pickService, placedBlocks],
+    [isMoving, currentId, finishedSteps, selectedService, pickService, placedBlocks],
   )
 
   return (

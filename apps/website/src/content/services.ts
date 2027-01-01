@@ -2,14 +2,18 @@ export interface Service {
   name: string
   color: string
   description: string
+  suitedFor: string
   icon: string[]
 }
+
+const SOCIAL_SERVICES = ['社群經營', '口碑行銷']
 
 export const SERVICES: Service[] = [
   {
     name: 'Meta',
     color: '#2f6fd0',
-    description: '在 Facebook 與 Meta 旗下版位投放，從受眾設定到素材測試，持續調整預算。',
+    description: '在 Facebook 與 Meta 旗下版位投放，從受眾設定、素材測試到預算分配持續調整。',
+    suitedFor: '開發新客、收集名單、對看過網站的人再行銷',
     icon: [
       '.........',
       '.##...##.',
@@ -25,7 +29,8 @@ export const SERVICES: Service[] = [
   {
     name: 'Instagram',
     color: '#c94f86',
-    description: '限時動態、Reels 與貼文廣告，用畫面讓人停下來。',
+    description: '用限時動態、Reels 與貼文廣告展示產品，以畫面吸引人停下來。',
+    suitedFor: '重視視覺的產品、年輕客群、新品上市',
     icon: [
       '.#######.',
       '#.....#.#',
@@ -41,7 +46,8 @@ export const SERVICES: Service[] = [
   {
     name: 'Threads',
     color: '#3a3a3a',
-    description: '用聊天的語氣投廣告，接上正在討論的話題。',
+    description: '用貼近日常對話的文字投放廣告，接上正在討論的話題。',
+    suitedFor: '建立品牌個性、測試溝通切角',
     icon: [
       '.........',
       '.#######.',
@@ -57,7 +63,8 @@ export const SERVICES: Service[] = [
   {
     name: 'Google',
     color: '#e2a72e',
-    description: '搜尋與多媒體廣告，在客人找答案的時候出現。',
+    description: '搜尋與多媒體廣告，在客人主動找答案的時候出現。',
+    suitedFor: '需求明確的產品與服務、在地商家',
     icon: [
       '..####...',
       '.#....#..',
@@ -73,7 +80,8 @@ export const SERVICES: Service[] = [
   {
     name: 'YouTube',
     color: '#d8492f',
-    description: '影片廣告，把重點放在觀眾按下略過之前。',
+    description: '影片廣告，在觀眾可以略過之前先講清楚重點。',
+    suitedFor: '需要示範或解說的產品、提高品牌知名度',
     icon: [
       '..#......',
       '..###....',
@@ -89,7 +97,8 @@ export const SERVICES: Service[] = [
   {
     name: 'LINE',
     color: '#3fa65a',
-    description: '在客人每天打開的聊天工具裡，把訊息送到。',
+    description: '在台灣人每天使用的 LINE 裡觸及客人，也能引導加入官方帳號。',
+    suitedFor: '經營會員、活動通知、提高回購',
     icon: [
       '.#######.',
       '#########',
@@ -105,7 +114,8 @@ export const SERVICES: Service[] = [
   {
     name: '社群經營',
     color: '#7b61b8',
-    description: '內容規劃、發文與留言回覆，讓帳號一直有人顧。',
+    description: '規劃內容主題、製作貼文、回覆留言，讓品牌帳號穩定更新。',
+    suitedFor: '想長期累積粉絲與信任的品牌',
     icon: [
       '..##.##..',
       '.#######.',
@@ -119,9 +129,10 @@ export const SERVICES: Service[] = [
     ],
   },
   {
-    name: '口碑操作',
+    name: '口碑行銷',
     color: '#2b9a9a',
-    description: '整理使用心得與討論，讓人在搜尋時看得到。',
+    description: '整理品牌在網路上的討論，規劃話題與內容，讓客人搜尋時找得到。',
+    suitedFor: '客人購買前會先比較、查評價的產品',
     icon: [
       '......##.',
       '....####.',
@@ -135,3 +146,5 @@ export const SERVICES: Service[] = [
     ],
   },
 ]
+
+export const AD_PLATFORMS = SERVICES.map(({ name }) => name).filter((name) => !SOCIAL_SERVICES.includes(name))

@@ -11,7 +11,7 @@
 | 頁面 | 內容 |
 |---|---|
 | `/` 首頁 | 定位、主要服務、聯絡入口 |
-| `/services` 服務 | 廣告投放（Meta、Instagram、Threads、Google、YouTube、LINE）、社群經營、口碑操作、網站製作 |
+| `/services` 服務 | 廣告投放（Meta、Instagram、Threads、Google、YouTube、LINE）、社群經營、口碑行銷、網站製作 |
 | `/about` 關於 | 公司介紹 |
 | `/contact` 聯絡 | 表單、信箱、電話、地址 |
 | `/privacy` 隱私權政策 | 表單會收集個資，上線前必須有 |

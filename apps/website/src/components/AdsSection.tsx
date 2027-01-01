@@ -5,8 +5,8 @@ export function AdsSection() {
     <section id="ads">
       <div className="stage">
         <article className="plate panel" data-panel>
-          <h2>八隻手，各顧一件事</h2>
-          <p>六個廣告平台，加上社群與口碑，由同一個團隊一起看。</p>
+          <h2>廣告與社群，一個團隊顧到</h2>
+          <p>每個平台的客人和用法都不同。點選項目，看看它適合做什麼。</p>
           <ServicePicker />
         </article>
       </div>
